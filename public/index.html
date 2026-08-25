@@ -1,0 +1,50 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>ADHA Practical Pre-Assessment - Demo</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Knowledge Group | ADHA Practical Pre-Assessment (Demo)</h1>
+    </header>
+
+    <main id="main">
+      <div class="home">
+        <button id="participantBtn">Participant View</button>
+        <button id="adminBtn">Admin View</button>
+      </div>
+
+      <div id="participantView" class="view hidden">
+        <div class="topbar">
+          <div id="participantInfo"></div>
+          <div id="timer">Time remaining: --:--</div>
+        </div>
+        <div id="taskTabs" class="tabs"></div>
+        <div id="taskArea"></div>
+      </div>
+
+      <div id="adminView" class="view hidden">
+        <div class="login">
+          <label>Admin password: <input id="adminPwd" type="password" /></label>
+          <button id="adminLogin">Login</button>
+        </div>
+        <div id="adminContent" class="hidden">
+          <h2>Admin Dashboard</h2>
+          <table id="participantsTable"></table>
+          <div id="participantDetails"></div>
+        </div>
+      </div>
+    </main>
+
+    <footer>
+      <small>Synthetic demo data. Admin password: admin-demo</small>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
