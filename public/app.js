@@ -1,4 +1,5 @@
-const API_BASE = 'https://adha-assessment-prototype.onrender.com'; const API = (path, opts={}) => fetch(API_BASE + path, opts).then(r=>r.json()).catch(e=>{console.error(e); throw e});
+const API_BASE = 'https://adha-assessment-prototype.onrender.com';
+const API = (path, opts={}) => fetch(API_BASE + path, opts).then(r=>r.json()).catch(e=>{console.error(e); throw e});
 
 // Home buttons
 const participantBtn = document.getElementById('participantBtn');
@@ -10,7 +11,7 @@ const mainHome = document.querySelector('.home');
 participantBtn.onclick = () => {
   mainHome.classList.add('hidden');
   participantView.classList.remove('hidden');
-  startParticipantDemo();
+  initParticipantView();
 }
 adminBtn.onclick = () => {
   mainHome.classList.add('hidden');
@@ -22,14 +23,10 @@ let tasks = [];
 let currentParticipant = null;
 let currentStep = 0;
 
-async function startParticipantDemo(){
+async function initParticipantView(){
   tasks = await API('/api/tasks');
   renderTaskTabs();
-  // create demo participant
-  const p = await API('/api/participants', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({name:'Demo Participant', email:'demo@adha.local'})});
-  currentParticipant = p;
-  document.getElementById('participantInfo').innerText = `Participant: ${p.name} (id: ${p.id})`;
-  openTask(0);
+  renderStartForm();
 }
 
 function renderTaskTabs(){
@@ -42,6 +39,32 @@ function renderTaskTabs(){
     d.onclick = ()=> openTask(i);
     tabs.appendChild(d);
   });
+}
+
+function renderStartForm(){
+  const area = document.getElementById('taskArea');
+  area.innerHTML = `
+    <div style="max-width:600px">
+      <h3>Start assessment</h3>
+      <p>Please enter your name and email to begin the assessment.</p>
+      <label>Name: <input id="startName" type="text" /></label><br/>
+      <label style="margin-top:8px">Email: <input id="startEmail" type="email" /></label><br/>
+      <div style="margin-top:10px">
+        <button id="startBtn">Start</button>
+      </div>
+    </div>
+  `;
+  document.getElementById('startBtn').onclick = createParticipantFromForm;
+}
+
+async function createParticipantFromForm(){
+  const name = document.getElementById('startName').value.trim();
+  const email = document.getElementById('startEmail').value.trim();
+  if (!name || !email) return alert('Please enter name and email');
+  const p = await API('/api/participants', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({name, email})});
+  currentParticipant = p;
+  document.getElementById('participantInfo').innerText = `Participant: ${p.name} (id: ${p.id})`;
+  openTask(0);
 }
 
 function openTask(index){
