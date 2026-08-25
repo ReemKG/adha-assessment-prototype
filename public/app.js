@@ -1,4 +1,4 @@
-const API = (path, opts={}) => fetch('http://localhost:4000'+path, opts).then(r=>r.json()).catch(e=>{console.error(e); throw e});
+const API_BASE = 'https://adha-assessment-prototype.onrender.com'; const API = (path, opts={}) => fetch(API_BASE + path, opts).then(r=>r.json()).catch(e=>{console.error(e); throw e});
 
 // Home buttons
 const participantBtn = document.getElementById('participantBtn');
